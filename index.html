@@ -241,19 +241,41 @@ function buildReport(){
   L.push('Contact: '+(val('contact')||'(blank)'));
   L.push('Date: '+new Date().toLocaleDateString());
   L.push('');
+  L.push('----------');
   var qs=document.querySelectorAll('.q');
   for(var i=0;i<qs.length;i++){
     var key=qs[i].getAttribute('data-key');
     var a=answersFor(qs[i]);
-    var line=(i+1)+'. '+key+': '+(a.length?a.join(', '):'(no answer)');
-    if(key==='Aluminum brands seen'&&val('brandother')){line+=', '+val('brandother');}
-    L.push(line);
+    var ans=a.length?a.join(', '):'(no answer)';
+    if(key==='Aluminum brands seen'&&val('brandother')){ans+=', '+val('brandother');}
+    L.push('');
+    L.push((i+1)+'. '+key);
+    L.push(ans);
   }
   L.push('');
-  L.push('Notes: '+(val('notes')||'(none)'));
+  L.push('----------');
   L.push('');
-  L.push('Full survey: https://form.platoforms.com/frmz1w8zzmn');
-  return L.join('\n');
+  L.push('Notes:');
+  L.push(val('notes')||'(none)');
+  L.push('');
+  L.push('Full survey:');
+  L.push('https://form.platoforms.com/frmz1w8zzmn');
+
+  /* Trailing spaces and long lines trigger RFC 3676 format=flowed,
+     which makes Apple Mail join every following line into one paragraph.
+     Trim each line, hard wrap at 60, and join with CRLF. */
+  var out=[];
+  for(var n=0;n<L.length;n++){
+    var line=L[n].replace(/\s+$/,'');
+    while(line.length>60){
+      var cut=line.lastIndexOf(' ',60);
+      if(cut<20){cut=60;}
+      out.push(line.slice(0,cut).replace(/\s+$/,''));
+      line=line.slice(cut).replace(/^\s+/,'');
+    }
+    out.push(line);
+  }
+  return out.join('\r\n');
 }
 
 function subjectLine(){
