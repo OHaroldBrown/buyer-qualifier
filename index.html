@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Buyer Qualifier">
+<meta name="theme-color" content="#0b4f9c">
+<title>Direct Buyer Qualifier</title>
+<link rel="icon" href="favicon.png">
+<link rel="icon" sizes="128x128" href="icon-128.png">
+<link rel="icon" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{
+  --bg:#ffffff;
+  --panel:#f1f3f6;
+  --line:#c7ccd3;
+  --text:#000000;
+  --accent:#0b4f9c;
+  --accenttext:#ffffff;
+}
+[data-theme="dark"]{
+  --bg:#0f1115;
+  --panel:#1b2029;
+  --line:#3b434f;
+  --text:#ffffff;
+  --accent:#4d9dff;
+  --accenttext:#00121f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;background:var(--bg);color:var(--text);overflow-x:hidden;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;
+  font-size:16px;
+  line-height:1.4;
+  padding-bottom:110px;
+}
+.wrap{max-width:620px;margin:0 auto;padding:14px 16px 0;}
+
+header{
+  position:sticky;top:0;z-index:20;
+  background:var(--bg);
+  border-bottom:2px solid var(--accent);
+  padding:12px 16px 10px;
+  margin:0 0 16px;
+}
+header .wrap{max-width:620px;margin:0 auto;padding:0;}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-.3px;color:var(--text);}
+.count{font-size:13px;font-weight:800;color:var(--text);margin-top:2px;}
+button.theme{
+  background:var(--panel);color:var(--text);border:1px solid var(--line);
+  border-radius:8px;padding:9px 12px;font-size:13px;font-weight:800;cursor:pointer;
+  min-height:40px;flex-shrink:0;
+}
+
+.top-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;}
+.top-fields .full{grid-column:1 / -1;}
+label.fl{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px;color:var(--text);}
+input[type="text"],input[type="email"],textarea{
+  width:100%;font-family:inherit;font-size:16px;font-weight:600;
+  background:var(--bg);color:var(--text);
+  border:1px solid var(--line);border-radius:8px;padding:11px 10px;
+}
+textarea{resize:vertical;min-height:80px;font-weight:400;}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);border-width:2px;}
+
+.q{margin-bottom:22px;}
+.qt{font-size:16px;font-weight:800;margin-bottom:9px;color:var(--text);}
+.qn{
+  display:inline-block;min-width:24px;font-weight:900;
+  color:var(--text);
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{
+  font-family:inherit;font-size:15px;font-weight:700;
+  background:var(--panel);color:var(--text);
+  border:2px solid var(--line);border-radius:10px;
+  padding:12px 15px;min-height:48px;cursor:pointer;
+  flex:1 1 auto;min-width:72px;text-align:center;
+}
+.chip[aria-pressed="true"]{
+  background:var(--accent);color:var(--accenttext);border-color:var(--accent);
+}
+.hint{font-size:13px;font-weight:700;color:var(--text);margin-top:3px;}
+
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  background:var(--bg);border-top:2px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+}
+.barin{max-width:620px;margin:0 auto;display:flex;gap:8px;align-items:center;}
+.barin input[type="email"]{flex:1;padding:12px 10px;}
+button.send{
+  background:var(--accent);color:var(--accenttext);border:2px solid var(--accent);
+  border-radius:10px;padding:13px 18px;font-size:16px;font-weight:800;
+  font-family:inherit;cursor:pointer;min-height:50px;white-space:nowrap;
+}
+button.alt{
+  background:var(--bg);color:var(--text);border:2px solid var(--line);
+  border-radius:10px;padding:13px 14px;font-size:15px;font-weight:800;
+  font-family:inherit;cursor:pointer;min-height:50px;
+}
+.msg{max-width:620px;margin:0 auto;font-size:13px;font-weight:800;min-height:18px;padding-top:6px;color:var(--text);}
+
+@media (max-width:420px){
+  .top-fields{grid-template-columns:1fr;}
+}
+@media print{
+  :root,[data-theme="light"],[data-theme="dark"]{
+    --bg:#ffffff !important;--panel:#f0f0f0 !important;--line:#999999 !important;
+    --text:#000000 !important;--accent:#000000 !important;--accenttext:#ffffff !important;
+  }
+  html,body{background:#ffffff !important;color:#000000 !important;}
+  *{color:#000000 !important;}
+  .bar,button.theme,.msg{display:none !important;}
+  body{padding-bottom:0;font-size:12px;}
+  header{position:static;}
+  .chip[aria-pressed="true"]{border:3px solid #000 !important;background:#fff !important;color:#000 !important;}
+  @page{margin:.5in;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap" style="padding:0;">
+    <div class="hrow">
+      <div>
+        <h1>Direct Buyer Qualifier</h1>
+        <div class="count" id="count">0 of 12 answered</div>
+        <div class="hint">Tap all that apply. Tap again to clear.</div>
+      </div>
+      <button class="theme" id="tbtn" onclick="toggleTheme()">Dark</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="top-fields">
+  <div class="full"><label class="fl">Company</label><input type="text" id="company" autocomplete="organization"></div>
+  <div><label class="fl">City</label><input type="text" id="city"></div>
+  <div><label class="fl">Rep</label><input type="text" id="rep"></div>
+  <div class="full"><label class="fl">Who you talked to</label><input type="text" id="contact" placeholder="Name and title"></div>
+</div>
+
+<div class="q" data-key="Aluminum in the yard"><div class="qt"><span class="qn">1.</span>Aluminum stocked in the yard?</div><div class="chips"><button class="chip">Yes</button><button class="chip">No</button></div></div>
+
+<div class="q" data-key="Approx aluminum pallets"><div class="qt"><span class="qn">2.</span>Roughly how many pallets?</div><div class="chips"><button class="chip">0</button><button class="chip">1 to 5</button><button class="chip">6 to 15</button><button class="chip">16 to 30</button><button class="chip">30+</button></div></div>
+
+<div class="q" data-key="Yard size"><div class="qt"><span class="qn">3.</span>Yard size?</div><div class="chips"><button class="chip">Small</button><button class="chip">Medium</button><button class="chip">Large</button></div></div>
+
+<div class="q" data-key="Work trucks"><div class="qt"><span class="qn">4.</span>Work trucks in the yard?</div><div class="chips"><button class="chip">0</button><button class="chip">1 to 2</button><button class="chip">3 to 5</button><button class="chip">6 to 10</button><button class="chip">10+</button></div></div>
+
+<div class="q" data-key="Forklift on site"><div class="qt"><span class="qn">5.</span>Forklift on site?</div><div class="chips"><button class="chip">Yes</button><button class="chip">No</button></div></div>
+
+<div class="q" data-key="Can take a 48ft flatbed"><div class="qt"><span class="qn">6.</span>Can a 48' flatbed get in and unload?</div><div class="chips"><button class="chip">Yes</button><button class="chip">No</button><button class="chip">Not sure</button></div></div>
+
+<div class="q" data-key="Showroom advertising"><div class="qt"><span class="qn">7.</span>Advertising in the showroom?</div><div class="chips"><button class="chip">No showroom</button><button class="chip">None</button><button class="chip">Banners and signs</button><button class="chip">Brochures</button><button class="chip">Sample boards</button><button class="chip">Full size displays</button><button class="chip">Vehicle wraps</button></div></div>
+
+<div class="q" data-key="Aluminum brands seen"><div class="qt"><span class="qn">8.</span>Aluminum brands advertised or stocked</div><div class="chips"><button class="chip">Ameristar</button><button class="chip">Jerith</button><button class="chip">Elite</button><button class="chip">Fortress</button><button class="chip">Iron World</button><button class="chip">Ultra</button><button class="chip">Century</button><button class="chip">Barrette</button><button class="chip">Unbranded</button></div><div style="margin-top:8px;"><input type="text" id="brandother" placeholder="Other brands seen"></div></div>
+
+<div class="q" data-key="Other lines in the yard"><div class="qt"><span class="qn">9.</span>Other lines in the yard</div><div class="chips"><button class="chip">Chain link</button><button class="chip">Vinyl</button><button class="chip">Wood</button><button class="chip">Ornamental steel</button><button class="chip">Gate operators</button></div></div>
+
+<div class="q" data-key="They are"><div class="qt"><span class="qn">10.</span>They are a</div><div class="chips"><button class="chip">Distributor</button><button class="chip">Dealer installer</button><button class="chip">Both</button><button class="chip">End user</button></div></div>
+
+<div class="q" data-key="Buying aluminum"><div class="qt"><span class="qn">11.</span>Buying aluminum how?</div><div class="chips"><button class="chip">Direct from mfr</button><button class="chip">Through distributor</button><button class="chip">Both</button><button class="chip">Unknown</button></div></div>
+
+<div class="q" data-key="Rep read"><div class="qt"><span class="qn">12.</span>Your read on them</div><div class="chips"><button class="chip">Strong</button><button class="chip">Average</button><button class="chip">Weak</button><button class="chip">Pass</button></div></div>
+
+<div style="margin-bottom:26px;">
+  <label class="fl">Notes and next step</label>
+  <textarea id="notes" placeholder="What they need, what you promised, when you follow up"></textarea>
+</div>
+
+</div>
+
+<div class="bar">
+  <div class="barin">
+    <button class="send" style="flex:1;" onclick="sendVisit()">Email to Harold</button>
+    <button class="alt" onclick="copyVisit()">Copy</button>
+  </div>
+  <div class="msg" id="msg">Goes to Harold@antebellummfg.com</div>
+</div>
+
+<script>
+/* Change this one line if the address ever changes. */
+var APPROVER = "Harold@antebellummfg.com";
+
+document.addEventListener('DOMContentLoaded', function(){
+  var qs=document.querySelectorAll('.q');
+  for(var i=0;i<qs.length;i++){
+    (function(q){
+      var multi=true;
+      var chips=q.querySelectorAll('.chip');
+      for(var j=0;j<chips.length;j++){
+        chips[j].setAttribute('type','button');
+        chips[j].setAttribute('aria-pressed','false');
+        chips[j].addEventListener('click',function(){
+          var on=this.getAttribute('aria-pressed')==='true';
+          if(!multi){
+            for(var k=0;k<chips.length;k++){chips[k].setAttribute('aria-pressed','false');}
+          }
+          this.setAttribute('aria-pressed',on?'false':'true');
+          updateCount();
+        });
+      }
+    })(qs[i]);
+  }
+  updateCount();
+});
+
+function answersFor(q){
+  var out=[];
+  var chips=q.querySelectorAll('.chip');
+  for(var i=0;i<chips.length;i++){
+    if(chips[i].getAttribute('aria-pressed')==='true'){out.push(chips[i].textContent.trim());}
+  }
+  return out;
+}
+
+function updateCount(){
+  var qs=document.querySelectorAll('.q'),done=0;
+  for(var i=0;i<qs.length;i++){if(answersFor(qs[i]).length){done++;}}
+  document.getElementById('count').textContent=done+' of '+qs.length+' answered';
+}
+
+function val(id){return (document.getElementById(id).value||'').trim();}
+
+function buildReport(){
+  var L=[];
+  L.push('DIRECT BUYER QUALIFIER');
+  L.push('Antebellum Manufacturing');
+  L.push('');
+  L.push('Company: '+(val('company')||'(blank)'));
+  L.push('City: '+(val('city')||'(blank)'));
+  L.push('Rep: '+(val('rep')||'(blank)'));
+  L.push('Contact: '+(val('contact')||'(blank)'));
+  L.push('Date: '+new Date().toLocaleDateString());
+  L.push('');
+  var qs=document.querySelectorAll('.q');
+  for(var i=0;i<qs.length;i++){
+    var key=qs[i].getAttribute('data-key');
+    var a=answersFor(qs[i]);
+    var line=(i+1)+'. '+key+': '+(a.length?a.join(', '):'(no answer)');
+    if(key==='Aluminum brands seen'&&val('brandother')){line+=', '+val('brandother');}
+    L.push(line);
+  }
+  L.push('');
+  L.push('Notes: '+(val('notes')||'(none)'));
+  L.push('');
+  L.push('Full survey: https://form.platoforms.com/frmz1w8zzmn');
+  return L.join('\n');
+}
+
+function subjectLine(){
+  var co=val('company')||'New prospect';
+  return 'Direct buyer qualifier: '+co+(val('city')?' - '+val('city'):'');
+}
+
+function say(t){
+  var m=document.getElementById('msg');
+  m.textContent=t;
+  setTimeout(function(){if(m.textContent===t){m.textContent='Goes to '+APPROVER;}},8000);
+}
+
+function sendVisit(){
+  var body=buildReport();
+  var subject=subjectLine();
+  var url='mailto:'+encodeURIComponent(APPROVER)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  if(url.length>1900){
+    copyVisit();
+    url='mailto:'+encodeURIComponent(APPROVER)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent('Notes were too long to auto fill. Paste from clipboard here.');
+    say('Report copied. Paste it into the email.');
+  }else{
+    say('Opening email. Hit send.');
+  }
+  window.location.href=url;
+}
+
+function copyVisit(){
+  var body=buildReport();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(body).then(function(){say('Copied to clipboard.');});
+  }else{
+    var ta=document.createElement('textarea');
+    ta.value=body;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    document.execCommand('copy');document.body.removeChild(ta);
+    say('Copied to clipboard.');
+  }
+}
+
+function toggleTheme(){
+  var h=document.documentElement;
+  var next=h.getAttribute('data-theme')==='dark'?'light':'dark';
+  h.setAttribute('data-theme',next);
+  document.getElementById('tbtn').textContent=next==='dark'?'Light':'Dark';
+}
+var savedTheme='light';
+window.addEventListener('beforeprint',function(){
+  savedTheme=document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme','light');
+});
+window.addEventListener('afterprint',function(){
+  document.documentElement.setAttribute('data-theme',savedTheme);
+});
+</script>
+</body>
+</html>
